@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="A personal study, meditation, and observation notebook for CE5-related exploration.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>CE5 Exploration</title>
+<style>
+:root{color-scheme:dark;--bg:#0a101b;--surface:#121d2c;--surface2:#18263a;--line:#2a3b52;--text:#edf2f7;--muted:#aab8c8;--gold:#d8b979;--blue:#9fc5e9;--green:#9bd2b4;--red:#e3a0a0;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#233954 0,#0a101b 58%);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{padding:26px 18px 20px;max-width:900px;margin:auto}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}.brand{font-size:30px;line-height:1.15;margin:7px 0;font-weight:760;letter-spacing:-.035em}.tagline{color:var(--muted);font-size:14px;max-width:620px}
+nav{position:sticky;top:0;z-index:10;display:flex;overflow-x:auto;gap:7px;padding:10px max(12px,calc((100vw - 900px)/2));background:#0b1421ed;border-block:1px solid var(--line);backdrop-filter:blur(14px);scrollbar-width:thin}
+nav button,.btn{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:13px;padding:10px 14px;font-weight:650;white-space:nowrap}
+nav button[aria-current="page"],.btn.primary{background:var(--gold);border-color:var(--gold);color:#172131}
+main{max-width:900px;margin:auto;padding:18px 14px 65px}.view{display:none}.view.active{display:block}
+h1,h2,h3{line-height:1.25}h2{font-size:23px;margin:4px 0 7px}h3{font-size:17px;margin:0 0 8px}.lead,.muted{color:var(--muted)}.lead{margin:0 0 18px}.small{font-size:12px;color:var(--muted)}
+.card{background:linear-gradient(145deg,var(--surface),#101927);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin:13px 0;box-shadow:0 8px 24px #0002}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#17263a;border:1px solid var(--line);border-radius:15px;padding:14px}.stat strong{display:block;color:var(--gold);font-size:26px;font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.btn:active{transform:translateY(1px)}.btn.secondary{background:transparent}.btn.danger{border-color:#784848;color:var(--red);background:#281a20}
+label{display:block;color:var(--muted);font-size:13px;font-weight:600;margin:12px 0 5px}
+input,textarea,select{display:block;width:100%;background:#091321;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;margin:4px 0 9px;min-height:46px}
+textarea{min-height:105px;resize:vertical}input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.lesson{background:#111d2d;border:1px solid var(--line);border-radius:15px;padding:15px;margin:11px 0}.lesson p{color:var(--muted);margin:6px 0}.tag{display:inline-block;color:var(--gold);border:1px solid #675738;border-radius:30px;padding:3px 9px;font-size:10px;letter-spacing:.09em;font-weight:750;margin-bottom:8px}
+.notice{border-left:3px solid var(--blue);background:#142338;padding:12px 14px;border-radius:0 12px 12px 0;color:var(--muted);font-size:14px;margin:12px 0}.notice.warning{border-color:var(--gold)}.notice.safe{border-color:var(--green)}
+.timer{font-size:clamp(42px,12vw,64px);text-align:center;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.04em;padding:14px}
+.progress{height:9px;background:#26374d;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;color:var(--muted);font-weight:400}.check input{width:20px;min-height:20px;margin:2px 0 0;flex:0 0 20px;accent-color:var(--gold)}
+.entry{border-left:3px solid var(--gold);background:#101c2b;border-radius:0 13px 13px 0;padding:12px;margin:12px 0;overflow-wrap:anywhere}.entry p{margin:5px 0}.entry h4{margin:0 0 5px}
+details{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0;background:#111d2b}summary{font-weight:700;cursor:pointer}
+a{color:var(--blue)}footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 8px}
+.hidden{display:none!important}.status{min-height:24px;color:var(--green);font-size:13px}
+@media(min-width:650px){main{padding:24px 20px 70px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.brand{font-size:36px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Personal study · practice · field notebook</div>
+ <div class="brand">✦ CE5 Exploration</div>
+ <div class="tagline">A grounded companion for studying CE5 traditions, exploring attention and meditation, and keeping careful records of personal experiences and sky observations.</div>
+</header>
+<nav aria-label="Main navigation">
+ <button data-view="home" aria-current="page">Home</button><button data-view="learn">Learn</button><button data-view="practice">Practice</button><button data-view="journal">Journal</button><button data-view="field">Field log</button><button data-view="progress">Progress</button><button data-view="settings">Settings</button>
+</nav>
+<main>
+<section id="home" class="view active">
+ <h2>Welcome back</h2>
+ <p class="lead">Explore with curiosity. Record carefully. Keep interpretation separate from observation.</p>
+ <div class="grid">
+  <div class="stat"><strong id="statJournal">0</strong><span>Journal entries</span></div>
+  <div class="stat"><strong id="statField">0</strong><span>Field observations</span></div>
+  <div class="stat"><strong id="statSessions">0</strong><span>Practices completed</span></div>
+  <div class="stat"><strong id="statWeeks">0/8</strong><span>Learning milestones</span></div>
+ </div>
+ <div class="card">
+  <span class="tag">SUGGESTED NEXT STEP</span><h3>Start with a short grounding practice</h3>
+  <p class="muted">You do not need vivid mental pictures or a particular sensation. Simply notice breathing, sounds, and the space around you.</p>
+  <button class="btn primary" onclick="showView('practice')">Open Practice Studio</button>
+ </div>
+ <div class="card"><h3>How to use this app</h3>
+  <ol class="muted"><li>Study the background and the different kinds of claims.</li><li>Practice only in ways that feel comfortable and grounded.</li><li>Use the journal for inner experience and the field log for external observations.</li><li>Review entries later, including ordinary explanations and uncertainties.</li></ol>
+ </div>
+ <div class="notice warning"><strong>Evidence note:</strong> CE5 is a contact practice promoted by CSETI and associated advocates. There is no established scientific evidence that meditation or intention initiates extraterrestrial contact. This app respects personal exploration while avoiding presenting that claim as proven.</div>
+</section>
+
+<section id="learn" class="view">
+ <h2>Learning library</h2><p class="lead">Short lessons that distinguish a tradition's own claims from independently supported knowledge.</p>
+ <div class="notice"><strong>How labels work:</strong> “CSETI describes” means a statement comes from CSETI's own materials. “Established context” means it is consistent with mainstream scientific or historical sources. “Unverified” means evidence is insufficient to establish the claim.</div>
+ <details open><summary>1. What does CE5 mean?</summary>
+  <p>CE5 stands for “Close Encounters of the Fifth Kind.” Steven Greer and the Center for the Study of Extraterrestrial Intelligence (CSETI) use the term for human-initiated contact attempts involving meditation, intention, group practice, and—in some versions—signals or tones.</p>
+  <p><strong>Evidence status:</strong> The existence of the CE5 movement and its protocols is documentable. The claim that these practices establish contact with extraterrestrial intelligence is not scientifically established.</p>
+ </details>
+ <details><summary>2. CSETI and Coherent Thought Sequencing (CTS)</summary>
+  <p><strong>CSETI describes</strong> CTS as a guided mental/consciousness practice used within its CE5 approach. CSETI's Working Group Manual describes CTS as one element of a broader “Contact Trilogy,” alongside visual and auditory signaling methods.</p>
+  <p>This app's guided sequence is a simplified meditation inspired by publicly described themes—relaxation, intention, visualization or mental orientation, and receptive observation. It is <strong>not</strong> presented as a verbatim or complete official CTS protocol.</p>
+  <p><strong>Important safety choice:</strong> This app does not instruct users to direct lasers or bright lights into the sky. Never aim a laser at aircraft or at an unknown target.</p>
+ </details>
+ <details><summary>3. Meditation and attention</summary>
+  <p>Meditation practices commonly train attention, awareness of thoughts, and the ability to return attention to a chosen focus. Experiences can include calm, changes in time perception, imagery, bodily sensations, or no unusual effects at all.</p>
+  <p>These experiences are meaningful as experiences, but by themselves they do not establish an external cause. You do not need to suppress thoughts, force an altered state, or continue if uncomfortable.</p>
+ </details>
+ <details><summary>4. Expanded awareness and visualization</summary>
+  <p>You can experiment with widening attention from the breath to sounds, touch, and the surrounding environment. If visual imagery is faint or absent, use spatial ideas, movement, color impressions, words, or simple knowing. There is no single correct way to imagine.</p>
+  <p>Descriptions such as “awareness leaving the body” may be recorded as a subjective interpretation. The app does not treat them as proof that perception literally moved outside the body.</p>
+ </details>
+ <details><summary>5. Intention and invitation</summary>
+  <p>Some CE5 practices include a peaceful invitation or an intention of mutual respect. You can use this as a personal reflective exercise without assuming that anyone or anything receives it.</p>
+  <p>Example wording: “I approach with peaceful intentions, curiosity, and respect. I remain calm, discerning, and grounded. I welcome only experiences that feel safe and mutually respectful.”</p>
+ </details>
+ <details><summary>6. What is a UAP?</summary>
+  <p>UAP means “unidentified anomalous phenomena” in current NASA usage. “Unidentified” means the available information has not established what was observed. It does not mean extraterrestrial. Common limitations include missing distance, size, sensor calibration, viewing conditions, and reliable motion data.</p>
+  <p>NASA's UAP study emphasizes the need for better-quality, calibrated observations and metadata. A sighting can remain unidentified because the information is insufficient—not because an extraordinary explanation has been demonstrated.</p>
+ </details>
+ <details><summary>7. Observation, interpretation, and expectation</summary>
+  <p>Human perception is useful but not a measuring instrument. At night, distance and speed are difficult to judge without reference points. Attention, expectation, fatigue, viewing angle, camera zoom, focus, and exposure can all affect what seems to be happening.</p>
+  <p>Write down what you noticed before deciding what it means. When possible, ask another observer to describe what they saw independently before discussing interpretations.</p>
+ </details>
+ <details><summary>8. Comparing CE5, Monroe/Gateway, and other practices</summary>
+  <p>CE5, the Monroe Institute's Focus exercises, mindfulness, guided imagery, and remote-viewing protocols have different origins and stated aims. Some may share relaxation, focused attention, or visualization techniques. Similar techniques do not demonstrate that their broader claims are equivalent or validated.</p>
+  <p>The Monroe Institute describes its Gateway programs as training in focused states of awareness. Treat program descriptions as the Institute's framework, and distinguish subjective reports from independently verified conclusions.</p>
+ </details>
+ <div class="card"><h3>Source shelf</h3>
+  <p class="muted">These links let you compare primary materials with independent scientific context. External links require internet access.</p>
+  <ul>
+   <li><a href="https://drstevengreer.com/wp-content/uploads/2022/06/WorkingGroupManual.pdf" target="_blank" rel="noopener">CSETI Working Group Manual (primary-source description of its approach)</a></li>
+   <li><a href="https://science.nasa.gov/uap/faqs/" target="_blank" rel="noopener">NASA UAP FAQs</a></li>
+   <li><a href="https://www.nasa.gov/wp-content/uploads/2023/09/uap-independent-study-team-final-report-0.pdf" target="_blank" rel="noopener">NASA UAP Independent Study Team Final Report</a></li>
+   <li><a href="https://www.aaro.mil/FAQ/" target="_blank" rel="noopener">AARO frequently asked questions</a></li>
+   <li><a href="https://www.seti.org/research/seti-101/uaps" target="_blank" rel="noopener">SETI Institute: UAPs and evidence</a></li>
+   <li><a href="https://www.monroeinstitute.org/" target="_blank" rel="noopener">The Monroe Institute</a></li>
+   <li><a href="https://www.monroeinstituteonline.org/" target="_blank" rel="noopener">Monroe Institute Online / Gateway information</a></li>
+  </ul>
+  <p class="small">CSETI's manual is a primary source for what CSETI teaches, not independent proof that its contact claims are true. NASA, AARO, and SETI provide scientific context but do not settle every individual sighting.</p>
+ </div>
+</section>
+
+<section id="practice" class="view">
+ <h2>Practice Studio</h2><p class="lead">A flexible guided session. You can skip any stage, shorten the session, or practice silently.</p>
+ <div class="notice safe">Practice seated or lying down in a safe place. Do not use this while driving, operating equipment, or in a location where reduced attention could put you at risk. Stop and reorient if you feel distressed, dizzy, or disoriented.</div>
+ <div class="card">
+  <label for="practicePreset">Session template</label>
+  <select id="practicePreset">
+   <option value="12">Grounding and calm · 12 min</option><option value="18">Expanded attention · 18 min</option><option value="20">Intention and quiet observation · 20 min</option><option value="25" selected>Full personal practice · 25 min</option><option value="30">Extended reflection · 30 min</option>
+  </select>
+  <label for="duration">Timer duration in minutes (1–180)</label><input id="duration" type="number" min="1" max="180" value="25">
+  <div class="timer" id="timerDisplay" role="timer" aria-live="off">25:00</div>
+  <div class="row"><button class="btn primary" id="startTimer">Start</button><button class="btn" id="pauseTimer">Pause</button><button class="btn secondary" id="resetTimer">Reset</button></div>
+  <p id="timerStatus" class="status" aria-live="polite">Ready when you are.</p>
+ </div>
+ <div class="lesson"><span class="tag">01 · ARRIVE</span><h3>Settle into the present</h3><p>Choose a comfortable posture. Notice the support beneath you. Let your breathing remain natural. There is no need to change it.</p><button class="btn secondary prompt" data-prompt="Choose a comfortable posture. Notice the support beneath you. Let your breathing remain natural. There is no need to change it.">▶ Speak prompt</button></div>
+ <div class="lesson"><span class="tag">02 · STABILIZE</span><h3>Rest attention gently</h3><p>Notice a few breaths. When thoughts arise, recognize them and return to the breath or another neutral anchor. Wandering attention is normal.</p><button class="btn secondary prompt" data-prompt="Notice a few breaths. When thoughts arise, recognize them and return to the breath or another neutral anchor. Wandering attention is normal.">▶ Speak prompt</button></div>
+ <div class="lesson"><span class="tag">03 · WIDEN</span><h3>Expand attention</h3><p>Notice sounds near and far, the feeling of air, and the space around you. You can use spatial awareness or a simple mental idea of the sky. Vivid pictures are not required.</p><button class="btn secondary prompt" data-prompt="Notice sounds near and far, the feeling of air, and the space around you. You can use spatial awareness or a simple mental idea of the sky. Vivid pictures are not required.">▶ Speak prompt</button></div>
+ <div class="lesson"><span class="tag">04 · INTENTION</span><h3>Offer a peaceful intention</h3><p>Silently or aloud: “I approach with peaceful intentions, curiosity, and respect. I remain calm, discerning, and grounded.” Treat this as a personal intention, not proof of communication.</p><button class="btn secondary prompt" data-prompt="I approach with peaceful intentions, curiosity, and respect. I remain calm, discerning, and grounded.">▶ Speak prompt</button></div>
+ <div class="lesson"><span class="tag">05 · OBSERVE</span><h3>Quiet, open observation</h3><p>Release the effort to imagine or expect anything. Notice what is actually present, inwardly or outwardly. Let uncertainty remain uncertainty.</p><button class="btn secondary prompt" data-prompt="Release the effort to imagine or expect anything. Notice what is actually present, inwardly or outwardly. Let uncertainty remain uncertainty.">▶ Speak prompt</button></div>
+ <div class="lesson"><span class="tag">06 · CLOSE</span><h3>Return and reorient</h3><p>Notice your hands and feet, the surface supporting you, and the room or landscape. Move gently, open your eyes if closed, and return to ordinary activity.</p><button class="btn secondary prompt" data-prompt="Notice your hands and feet, the surface supporting you, and the room or landscape. Move gently, open your eyes if closed, and return to ordinary activity.">▶ Speak prompt</button></div>
+ <div class="row"><button class="btn secondary" id="stopSpeech">Stop spoken prompt</button><button class="btn primary" id="markComplete">Mark practice complete</button></div>
+ <p class="small">Spoken prompts use your device/browser's built-in text-to-speech. Voice availability and quality depend on Android settings and browser support. This is not a prerecorded guided meditation.</p>
+</section>
+
+<section id="journal" class="view">
+ <h2>Experience Journal</h2><p class="lead">Use this for meditation, inner experiences, reflections, and questions. Keep external sky observations in the Field Log.</p>
+ <div class="notice">A useful distinction: “I felt a wave-like sensation” is a report of experience. “An outside intelligence caused it” is an interpretation. You can record both, but keep them in separate fields.</div>
+ <div class="card">
+  <label for="jDate">Date and time</label><input id="jDate" type="datetime-local">
+  <label for="jType">Entry type</label><select id="jType"><option>Indoor meditation</option><option>Outdoor meditation</option><option>CE5-inspired practice</option><option>Gateway / Focus exercise</option><option>Visualization</option><option>Research / reflection</option><option>Other</option></select>
+  <label for="jDuration">Duration in minutes</label><input id="jDuration" type="number" min="0" max="1440" value="20">
+  <label for="jState">Before the session (mood, energy, sleep, expectations)</label><textarea id="jState" placeholder="How were you feeling beforehand? Any fatigue, stress, or expectations?"></textarea>
+  <label for="jExperience">Subjective experience</label><textarea id="jExperience" placeholder="Sensations, imagery, spatial impressions, thoughts, emotions, changes in time perception..."></textarea>
+  <label for="jDirect">Direct observations</label><textarea id="jDirect" placeholder="What did you directly notice, without explaining it?"></textarea>
+  <label for="jMeaning">Interpretation / possible meanings</label><textarea id="jMeaning" placeholder="What explanations are you considering? What is still uncertain?"></textarea>
+  <label for="jFollow">Questions or next steps</label><textarea id="jFollow" placeholder="What would you like to explore or compare next time?"></textarea>
+  <button class="btn primary" id="saveJournal">Save journal entry</button><p id="journalStatus" class="status" aria-live="polite"></p>
+ </div>
+ <div class="card"><div class="row"><h3>Saved journal entries</h3><button class="btn secondary" onclick="exportBackup()">Export backup</button></div><div id="journalEntries"><p class="muted">No entries saved yet.</p></div></div>
+</section>
+
+<section id="field" class="view">
+ <h2>Field Observation Log</h2><p class="lead">A structured record for lights, objects, sounds, and other external observations. An unexplained observation is not automatically evidence of an extraordinary cause.</p>
+ <div class="notice warning"><strong>Field safety:</strong> Stay on property where you have permission, check weather and local hazards, tell someone where you are if appropriate, and do not use lasers or shine powerful lights into the sky. Never approach unknown people, animals, or objects.</div>
+ <div class="card">
+  <label for="fDate">Date and local time</label><input id="fDate" type="datetime-local">
+  <label for="fPlace">General location (do not enter your home address)</label><input id="fPlace" placeholder="e.g. open area, west side of property">
+  <label for="fWeather">Weather / sky conditions</label><input id="fWeather" placeholder="Cloud cover, haze, wind, visibility...">
+  <label for="fDirection">Direction</label><select id="fDirection"><option>Not recorded</option><option>North</option><option>Northeast</option><option>East</option><option>Southeast</option><option>South</option><option>Southwest</option><option>West</option><option>Northwest</option><option>Overhead</option></select>
+  <label for="fDuration">Approximate duration (seconds or minutes)</label><input id="fDuration" placeholder="e.g. about 40 seconds">
+  <label for="fAppearance">Appearance and behavior (describe, don't identify)</label><textarea id="fAppearance" placeholder="Brightness, color, shape, steady or flashing, apparent movement, changes..."></textarea>
+  <label for="fReference">Reference points / apparent motion</label><textarea id="fReference" placeholder="Compared with stars, trees, buildings, horizon, or other fixed points..."></textarea>
+  <label for="fWitness">Other observers / recording</label><textarea id="fWitness" placeholder="Did anyone else observe independently? Was a photo/video/audio recording made?"></textarea>
+  <label for="fChecks">Possible explanations checked</label><textarea id="fChecks" placeholder="Aircraft, satellite, planet/star, drone, meteor, weather, reflection, camera movement or focus..."></textarea>
+  <label for="fUncertain">What remains unknown?</label><textarea id="fUncertain" placeholder="Distance, size, speed, direction, identity, missing information..."></textarea>
+  <button class="btn primary" id="saveField">Save field observation</button><p id="fieldStatus" class="status" aria-live="polite"></p>
+ </div>
+ <div class="card"><h3>Pre-session safety check</h3>
+  <label class="check"><input type="checkbox" class="safetyCheck"> I have permission to be at this location.</label>
+  <label class="check"><input type="checkbox" class="safetyCheck"> I have checked weather, terrain, and local hazards.</label>
+  <label class="check"><input type="checkbox" class="safetyCheck"> My phone is charged and I have a safe way home.</label>
+  <label class="check"><input type="checkbox" class="safetyCheck"> I will not use lasers or shine lights at aircraft.</label>
+  <label class="check"><input type="checkbox" class="safetyCheck"> I will stop if tired, distressed, or uncomfortable.</label>
+ </div>
+ <div class="card"><h3>Saved field observations</h3><div id="fieldEntries"><p class="muted">No field observations saved yet.</p></div></div>
+</section>
+
+<section id="progress" class="view">
+ <h2>Learning Path</h2><p class="lead">An eight-part suggested curriculum. It is self-paced: repeat, skip, or pause any milestone. Completion is a learning marker, not a measure of ability or contact.</p>
+ <div class="card"><div class="row"><strong id="progressLabel">0 of 8 milestones</strong><span id="progressPct" class="small">0%</span></div><div class="progress"><span id="progressBar"></span></div></div>
+ <div id="milestones"></div>
+</section>
+
+<section id="settings" class="view">
+ <h2>Settings & Data</h2><p class="lead">Your records are personal. Review these details before moving the app to another browser or device.</p>
+ <div class="card"><h3>Storage and privacy</h3>
+  <p>This app stores journal entries, field logs, and progress in this browser's local storage on this device. The app does not send those records to a CE5 service or an account.</p>
+  <p><strong>Local storage is not encrypted by this app.</strong> Anyone with access to your unlocked device/browser profile may be able to access it. Clearing browser data, using a different browser, or reinstalling in a different app origin may make existing records unavailable.</p>
+  <p>Export a backup periodically and keep it somewhere private. The backup file is also not encrypted.</p>
+ </div>
+ <div class="card"><h3>Backup and restore</h3><p class="muted">Export downloads a JSON file containing your records and progress. Import replaces the records currently stored in this app. Keep a backup before importing.</p>
+  <div class="row"><button class="btn primary" id="exportBtn">Export backup</button><button class="btn" id="importBtn">Import backup</button></div><input id="importFile" class="hidden" type="file" accept="application/json">
+  <p id="dataStatus" class="status" aria-live="polite"></p>
+ </div>
+ <div class="card"><h3>Moving from version 1</h3>
+  <p>If you have journal or field records in the earlier HTML version, open that version in the same browser and use its Export backup button. Then use Import backup here. The older file and this installed app may have separate storage areas, so do not assume the records transferred automatically.</p>
+ </div>
+ <div class="card"><h3>Delete local records</h3><p class="muted">This removes journal entries, field observations, session count, and milestone progress from this app on this browser.</p><button class="btn danger" id="clearBtn">Delete all local records</button></div>
+ <div class="card"><h3>About</h3><p>CE5 Exploration is an independent personal learning and record-keeping tool. It is not affiliated with CSETI, Steven Greer, NASA, AARO, SETI, or the Monroe Institute. It does not verify contact or identify UAP.</p><p class="small">Version 2.0 · PWA-ready package</p></div>
+</section>
+<footer>CE5 Exploration · Independent personal study tool · Stay curious, careful, and grounded.</footer>
+</main>
+<script>
+const DBKEY='ce5_exploration_v2';
+const defaults=()=>({journal:[],field:[],sessions:0,milestones:[]});
+let db=readDB(),remaining=1500,endAt=null,timerHandle=null;
+function readDB(){try{const x=JSON.parse(localStorage.getItem(DBKEY));return x&&Array.isArray(x.journal)&&Array.isArray(x.field)?{...defaults(),...x}:defaults()}catch{return defaults()}}
+function persist(){localStorage.setItem(DBKEY,JSON.stringify(db));renderAll()}
+function showView(id){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.view===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function localDateValue(){const d=new Date(Date.now()-new Date().getTimezoneOffset()*60000);return d.toISOString().slice(0,16)}
+['jDate','fDate'].forEach(id=>document.getElementById(id).value=localDateValue());
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function displayDate(v){try{return new Date(v).toLocaleString()}catch{return String(v||'')}}
+const path=[
+['Orientation and evidence','Learn what CE5 means, who promotes it, and how to distinguish a group’s claims from independent evidence.','Write a short note explaining the difference between an experience, an observation, and an interpretation.'],
+['Grounding and attention','Try short, comfortable practices that use breathing, sound, or touch as an attention anchor.','Complete two short sessions and note what helped you feel settled.'],
+['Expanded attention','Experiment with noticing the wider soundscape and surrounding space without forcing imagery.','Record which forms of imagery or awareness feel natural to you.'],
+['Intention and CTS context','Read the CSETI primary-source description. Practice the app’s clearly labeled simplified intention sequence if desired.','Write down which parts are sourced tradition and which parts are your own adaptation.'],
+['Sky observation basics','Learn about stars, planets, satellites, aircraft, meteors, weather, and the limits of night-time distance judgments.','Complete one ordinary skywatching session and identify a few known objects.'],
+['Structured field notes','Practice describing direction, duration, brightness, motion relative to fixed points, and uncertainty.','Make a field log entry even if nothing unusual occurs.'],
+['Review and discernment','Review how expectation, fatigue, memory, perspective, and recording equipment can affect reports.','Revisit an older entry and add alternative explanations or missing information.'],
+['Personal routine','Build a sustainable practice that prioritizes wellbeing, curiosity, safety, and honest record-keeping.','Write a personal plan that you can comfortably maintain—or decide to pause.']
+];
+function renderAll(){
+ document.getElementById('statJournal').textContent=db.journal.length;document.getElementById('statField').textContent=db.field.length;document.getElementById('statSessions').textContent=db.sessions;document.getElementById('statWeeks').textContent=(db.milestones||[]).filter(Boolean).length+'/8';
+ const n=(db.milestones||[]).filter(Boolean).length;document.getElementById('progressLabel').textContent=n+' of 8 milestones';document.getElementById('progressPct').textContent=Math.round(n/8*100)+'%';document.getElementById('progressBar').style.width=(n/8*100)+'%';
+ document.getElementById('milestones').innerHTML=path.map((p,i)=>`<div class="lesson"><label class="check"><input type="checkbox" ${db.milestones[i]?'checked':''} onchange="toggleMilestone(${i},this.checked)"><span><strong>${i+1}. ${p[0]}</strong></span></label><p>${p[1]}</p><p class="small"><strong>Suggested milestone:</strong> ${p[2]}</p></div>`).join('');
+ document.getElementById('journalEntries').innerHTML=db.journal.length?db.journal.map(e=>`<article class="entry"><h4>${escapeHTML(e.type)} · ${escapeHTML(displayDate(e.date))}</h4><p class="small">${escapeHTML(e.duration||'')} minutes</p>${e.state?`<p><strong>Before:</strong> ${escapeHTML(e.state)}</p>`:''}${e.experience?`<p><strong>Experience:</strong> ${escapeHTML(e.experience)}</p>`:''}${e.direct?`<p><strong>Direct observations:</strong> ${escapeHTML(e.direct)}</p>`:''}${e.meaning?`<p><strong>Interpretation:</strong> ${escapeHTML(e.meaning)}</p>`:''}${e.follow?`<p><strong>Next:</strong> ${escapeHTML(e.follow)}</p>`:''}<button class="btn secondary" onclick="deleteRecord('journal',${Number(e.id)})">Delete entry</button></article>`).join(''):'<p class="muted">No entries saved yet.</p>';
+ document.getElementById('fieldEntries').innerHTML=db.field.length?db.field.map(e=>`<article class="entry"><h4>${escapeHTML(displayDate(e.date))} · ${escapeHTML(e.direction)}</h4><p><strong>Appearance:</strong> ${escapeHTML(e.appearance)}</p><p><strong>Location:</strong> ${escapeHTML(e.place)} · <strong>Duration:</strong> ${escapeHTML(e.duration)}</p>${e.weather?`<p><strong>Conditions:</strong> ${escapeHTML(e.weather)}</p>`:''}${e.reference?`<p><strong>Reference points:</strong> ${escapeHTML(e.reference)}</p>`:''}${e.witness?`<p><strong>Witnesses / recording:</strong> ${escapeHTML(e.witness)}</p>`:''}${e.checks?`<p><strong>Checks:</strong> ${escapeHTML(e.checks)}</p>`:''}${e.uncertain?`<p><strong>Unknowns:</strong> ${escapeHTML(e.uncertain)}</p>`:''}<button class="btn secondary" onclick="deleteRecord('field',${Number(e.id)})">Delete observation</button></article>`).join(''):'<p class="muted">No field observations saved yet.</p>';
+}
+function toggleMilestone(i,v){db.milestones[i]=v;persist()}
+function deleteRecord(type,id){if(!confirm('Delete this saved record?'))return;db[type]=db[type].filter(x=>Number(x.id)!==id);persist()}
+function getVal(id){return document.getElementById(id).value.trim()}
+document.getElementById('saveJournal').onclick=()=>{const e={id:Date.now(),date:getVal('jDate'),type:getVal('jType'),duration:getVal('jDuration'),state:getVal('jState'),experience:getVal('jExperience'),direct:getVal('jDirect'),meaning:getVal('jMeaning'),follow:getVal('jFollow')};if(![e.state,e.experience,e.direct,e.meaning,e.follow].some(Boolean)){document.getElementById('journalStatus').textContent='Add a note before saving.';return}db.journal.unshift(e);persist();['jState','jExperience','jDirect','jMeaning','jFollow'].forEach(id=>document.getElementById(id).value='');document.getElementById('journalStatus').textContent='Saved on this device.'};
+document.getElementById('saveField').onclick=()=>{const e={id:Date.now(),date:getVal('fDate'),place:getVal('fPlace'),weather:getVal('fWeather'),direction:getVal('fDirection'),duration:getVal('fDuration'),appearance:getVal('fAppearance'),reference:getVal('fReference'),witness:getVal('fWitness'),checks:getVal('fChecks'),uncertain:getVal('fUncertain')};if(!e.appearance){document.getElementById('fieldStatus').textContent='Describe what you observed before saving.';return}db.field.unshift(e);persist();['fPlace','fWeather','fDuration','fAppearance','fReference','fWitness','fChecks','fUncertain'].forEach(id=>document.getElementById(id).value='');document.getElementById('fieldStatus').textContent='Observation saved on this device.'};
+function speak(text){if(!('speechSynthesis'in window)){alert('Text-to-speech is not available in this browser.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.88;speechSynthesis.speak(u)}
+document.querySelectorAll('.prompt').forEach(b=>b.addEventListener('click',()=>speak(b.dataset.prompt)));
+document.getElementById('stopSpeech').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel()};
+function renderTimer(){const m=Math.floor(remaining/60),s=remaining%60;document.getElementById('timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function setTimer(){const n=Math.max(1,Math.min(180,Number.parseInt(document.getElementById('duration').value,10)||25));document.getElementById('duration').value=n;remaining=n*60;endAt=null;renderTimer();document.getElementById('timerStatus').textContent='Timer reset.'}
+document.getElementById('practicePreset').onchange=e=>{document.getElementById('duration').value=e.target.value;setTimer()};
+document.getElementById('duration').onchange=setTimer;
+function tick(){if(!endAt)return;remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));renderTimer();if(remaining===0){clearInterval(timerHandle);timerHandle=null;endAt=null;document.getElementById('timerStatus').textContent='Session time is complete. Reorient gently.';if(navigator.vibrate)navigator.vibrate([180,100,180])}}
+document.getElementById('startTimer').onclick=()=>{if(endAt)return;if(remaining<=0)setTimer();endAt=Date.now()+remaining*1000;document.getElementById('timerStatus').textContent='Session running.';timerHandle=setInterval(tick,250);tick()};
+document.getElementById('pauseTimer').onclick=()=>{if(endAt){tick();endAt=null;clearInterval(timerHandle);timerHandle=null;document.getElementById('timerStatus').textContent='Paused.'}};
+document.getElementById('resetTimer').onclick=()=>{if(timerHandle)clearInterval(timerHandle);timerHandle=null;endAt=null;setTimer()};
+document.getElementById('markComplete').onclick=()=>{db.sessions++;persist();document.getElementById('timerStatus').textContent='Practice recorded. You can add a journal entry when ready.'};
+function exportBackup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ce5-exploration-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+document.getElementById('exportBtn').onclick=exportBackup;
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||!Array.isArray(x.journal)||!Array.isArray(x.field))throw Error();if(!confirm('Importing will replace the records currently in this app. Continue?'))return;db={...defaults(),journal:x.journal,field:x.field,sessions:Number(x.sessions)||0,milestones:Array.isArray(x.milestones)?x.milestones:(Array.isArray(x.weeks)?x.weeks:[])};persist();document.getElementById('dataStatus').textContent='Backup imported.'}catch{document.getElementById('dataStatus').textContent='Could not read that backup. Choose a CE5 Exploration JSON backup.'}finally{e.target.value=''}};r.readAsText(f)};
+document.getElementById('clearBtn').onclick=()=>{if(confirm('Permanently delete all records and progress stored by this app in this browser? Export a backup first if needed.')){db=defaults();persist();document.getElementById('dataStatus').textContent='Local records deleted.'}};
+window.addEventListener('pagehide',()=>{if(timerHandle)clearInterval(timerHandle)});
+if('serviceWorker'in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+renderAll();renderTimer();
+</script>
+</body></html>
